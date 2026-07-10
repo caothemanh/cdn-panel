@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+domains/*.txt
+results/*.json
+results/*.csv
+!domains/.gitkeep
+!results/.gitkeep
+.env

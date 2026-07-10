@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDN Scanner Panel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="scanline" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <div class="brand-text">
+      <h1>CDN Scanner</h1>
+      <p>Domain reconnaissance panel</p>
+    </div>
+  </div>
+  <div class="status-pill" id="globalStatus">READY</div>
+</header>
+
+<main class="layout">
+
+  <section class="panel panel-config">
+    <h2><span class="idx">01</span> Nguồn dữ liệu</h2>
+    <p class="hint">Đặt file .txt (mỗi dòng 1 domain) vào thư mục <code>domains/</code> trên server, sau đó chọn tên file bên dưới.</p>
+
+    <label class="field-label" for="fileSelect">Tên file domain</label>
+    <div class="input-row">
+      <select id="fileSelect"></select>
+      <button id="refreshFiles" class="btn btn-ghost" title="Làm mới danh sách file">↻</button>
+    </div>
+    <div id="fileHint" class="micro-hint"></div>
+  </section>
+
+  <section class="panel panel-cdn">
+    <h2><span class="idx">02</span> Chọn CDN cần dò</h2>
+    <p class="hint">Không chọn gì = quét toàn bộ danh sách CDN hỗ trợ.</p>
+    <div id="cdnGrid" class="cdn-grid"></div>
+    <div class="cdn-actions">
+      <button id="selectAll" class="btn btn-ghost">Chọn tất cả</button>
+      <button id="selectNone" class="btn btn-ghost">Bỏ chọn</button>
+    </div>
+  </section>
+
+  <section class="panel panel-run">
+    <h2><span class="idx">03</span> Thực thi</h2>
+    <button id="startScan" class="btn btn-primary">Bắt đầu quét</button>
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 0</div>
+    </div>
+    <div id="errorBox" class="error-box" hidden></div>
+  </section>
+
+  <section class="panel panel-results">
+    <h2><span class="idx">04</span> Kết quả</h2>
+    <div class="results-toolbar">
+      <span id="resultsSummary" class="micro-hint">Chưa có dữ liệu</span>
+      <div class="download-links" id="downloadLinks"></div>
+    </div>
+    <div class="table-wrap">
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Resolve</th>
+            <th>CDN phát hiện</th>
+            <th>CNAME chain</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>CDN Scanner Panel — quét CNAME &amp; HTTP headers để nhận diện CDN. Dùng cho mục đích quản trị hạ tầng hợp pháp.</span>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
