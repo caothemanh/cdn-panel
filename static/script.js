@@ -198,6 +198,32 @@ startScanBtn.addEventListener("click", async () => {
   }
 });
 
+async function loadLatestResults() {
+  try {
+    const res = await fetch("/api/results");
+    const data = await res.json();
+    const jsonFiles = data.files.filter((f) => f.toLowerCase().endsWith(".json")).sort();
+    if (!jsonFiles.length) {
+      resultsSummary.textContent = "Chưa có dữ liệu";
+      return;
+    }
+    const latestJson = jsonFiles[jsonFiles.length - 1];
+    const latestCsv = latestJson.replace(/\.json$/i, ".csv");
+
+    const contentRes = await fetch(`/api/results/${latestJson}`);
+    const results = await contentRes.json();
+
+    renderResults(results);
+    renderDownloadLinks(latestJson, jsonFiles.length ? latestCsv : null);
+    resultsSummary.textContent += " (kết quả lần quét gần nhất, tải lại từ server)";
+    setStatus("done", "HOÀN TẤT");
+  } catch (e) {
+    // Chua co ket qua nao hoac loi doc file - bo qua, giu trang thai mac dinh
+    console.warn("Không tải được kết quả gần nhất:", e);
+  }
+}
+
 loadDomainFiles();
 loadCdnList();
+loadLatestResults();
 setStatus("", "SẴN SÀNG");

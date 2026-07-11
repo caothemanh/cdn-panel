@@ -66,6 +66,11 @@ sudo CDN_PANEL_PORT=9090 bash install.sh
 Mọi lần quét đều được lưu lại trong `results/` với tên dạng
 `<ten_file_goc>_<yyyymmdd_hhmmss>.json/.csv` để đối chiếu lịch sử sau này.
 
+**Tải lại trang không mất kết quả:** mỗi khi mở panel, giao diện tự động đọc file JSON của
+lần quét gần nhất trong `results/` và hiển thị lại bảng — vì kết quả được lưu ở server, không
+chỉ nằm trong bộ nhớ trình duyệt. Nếu muốn xem một lần quét cũ hơn, mở trực tiếp file JSON/CSV
+tương ứng trong `results/`.
+
 ## Quản lý service
 
 ```bash
