@@ -27,7 +27,7 @@ cdn-panel/
 ## Cài đặt trên Ubuntu
 
 ```bash
-git clone <repo-url> cdn-panel
+git clone https://github.com/caothemanh/cdn-panel cdn-panel
 cd cdn-panel
 sudo bash install.sh
 ```
